@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بحث في مادة الفيزياء</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Tajawal', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+    }
+    .glow {
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+    }
+    .section-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .section-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    .atom-animation {
+      animation: orbit 8s linear infinite;
+    }
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
+    }
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    .nav-item {
+      transition: all 0.3s ease;
+    }
+    .nav-item:hover {
+      background: rgba(99, 102, 241, 0.3);
+      transform: translateX(-5px);
+    }
+    .nav-item.active {
+      background: rgba(99, 102, 241, 0.5);
+      border-right: 4px solid #818cf8;
+    }
+    .content-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s ease;
+    }
+    .content-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .wave-svg {
+      animation: wave 3s ease-in-out infinite;
+    }
+    @keyframes wave {
+      0%, 100% { d: path("M0,50 Q25,30 50,50 T100,50"); }
+      50% { d: path("M0,50 Q25,70 50,50 T100,50"); }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6366f1;
+      border-radius: 4px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg text-white overflow-hidden">
+  <div class="h-full flex"><!-- Sidebar Navigation -->
+   <nav class="w-80 bg-black/30 backdrop-blur-lg border-l border-white/10 overflow-y-auto flex-shrink-0">
+    <div class="p-6"><!-- Logo/Title -->
+     <div class="text-center mb-8">
+      <div class="relative w-20 h-20 mx-auto mb-4">
+       <div class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 animate-pulse"></div>
+       <div class="absolute inset-2 rounded-full bg-gray-900 flex items-center justify-center">
+        <svg class="w-10 h-10 atom-animation" viewbox="0 0 100 100"><ellipse cx="50" cy="50" rx="45" ry="20" fill="none" stroke="#818cf8" stroke-width="2" transform="rotate(0 50 50)" /> <ellipse cx="50" cy="50" rx="45" ry="20" fill="none" stroke="#a78bfa" stroke-width="2" transform="rotate(60 50 50)" /> <ellipse cx="50" cy="50" rx="45" ry="20" fill="none" stroke="#c4b5fd" stroke-width="2" transform="rotate(120 50 50)" /> <circle cx="50" cy="50" r="8" fill="#818cf8" />
+        </svg>
+       </div>
+      </div>
+      <h1 id="main-title" class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">بحث في مادة الفيزياء</h1>
+      <p id="subtitle" class="text-sm text-gray-400 mt-1">المفاهيم الأساسية والتطبيقات</p>
+     </div><!-- Navigation Items -->
+     <div class="space-y-2" id="nav-container"><button class="nav-item active w-full text-right p-3 rounded-lg text-sm" data-section="0"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-indigo-500/30 flex items-center justify-center text-lg">📖</span> <span>مقدمة في الفيزياء</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="1"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-blue-500/30 flex items-center justify-center text-lg">🚀</span> <span>الحركة والقوى</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="2"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-yellow-500/30 flex items-center justify-center text-lg">⚡</span> <span>الطاقة والشغل</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="3"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-red-500/30 flex items-center justify-center text-lg">🔥</span> <span>الحرارة ودرجة الحرارة</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="4"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-cyan-500/30 flex items-center justify-center text-lg">🌊</span> <span>الموجات والصوت</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="5"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-amber-500/30 flex items-center justify-center text-lg">💡</span> <span>الضوء والبصريات</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="6"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-emerald-500/30 flex items-center justify-center text-lg">🔌</span> <span>الكهرباء والمغناطيسية</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="7"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-pink-500/30 flex items-center justify-center text-lg">🔬</span> <span>الفيزياء الحديثة</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="8"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-teal-500/30 flex items-center justify-center text-lg">🏭</span> <span>تطبيقات الفيزياء</span> </span> </button> <button class="nav-item w-full text-right p-3 rounded-lg text-sm" data-section="9"> <span class="flex items-center gap-3"> <span class="w-8 h-8 rounded-lg bg-violet-500/30 flex items-center justify-center text-lg">📚</span> <span>خاتمة ومراجع</span> </span> </button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 overflow-y-auto p-8" id="main-content"><!-- Section 0: Introduction -->
+    <section class="content-section visible" data-index="0">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl float-animation">
+         📖
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">مقدمة في الفيزياء</h2>
+         <p class="text-gray-400">Introduction to Physics</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-indigo-400 mb-3">تعريف الفيزياء</h3>
+         <p class="text-lg">الفيزياء هي العلم الذي يدرس <span class="text-indigo-400 font-bold">المادة</span> و<span class="text-purple-400 font-bold">الطاقة</span> والقوى التي تؤثر عليهما، وكيفية تفاعلها مع بعضها البعض في الكون.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-purple-400 mb-3">أهمية الفيزياء</h3>
+         <p>تلعب الفيزياء دوراً محورياً في فهم الظواهر الطبيعية من حولنا وتطوير التكنولوجيا الحديثة التي نستخدمها يومياً.</p>
+        </div><!-- Physics Fields Illustration -->
+        <div class="bg-gradient-to-br from-indigo-900/50 to-purple-900/50 rounded-2xl p-6 border border-indigo-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-indigo-300">مجالات الفيزياء المختلفة</h3>
+         <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            ⚙️
+           </div>
+           <div class="text-sm font-medium">
+            الميكانيكا
+           </div>
+          </div>
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            ⚡
+           </div>
+           <div class="text-sm font-medium">
+            الكهرباء
+           </div>
+          </div>
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            ☢️
+           </div>
+           <div class="text-sm font-medium">
+            الفيزياء النووية
+           </div>
+          </div>
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            🌡️
+           </div>
+           <div class="text-sm font-medium">
+            الديناميكا الحرارية
+           </div>
+          </div>
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            🌊
+           </div>
+           <div class="text-sm font-medium">
+            فيزياء الموجات
+           </div>
+          </div>
+          <div class="text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all">
+           <div class="text-4xl mb-2">
+            🔭
+           </div>
+           <div class="text-sm font-medium">
+            الفيزياء الفلكية
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 1: Motion and Forces -->
+    <section class="content-section" data-index="1">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-3xl float-animation">
+         🚀
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الحركة والقوى</h2>
+         <p class="text-gray-400">Motion and Forces</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-blue-400 mb-4">قوانين نيوتن الثلاثة للحركة</h3>
+         <div class="space-y-4">
+          <div class="flex items-start gap-4 p-4 bg-blue-500/10 rounded-xl border border-blue-500/20">
+           <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center font-bold text-lg flex-shrink-0">
+            1
+           </div>
+           <div>
+            <h4 class="font-bold text-blue-300">قانون القصور الذاتي</h4>
+            <p class="text-sm mt-1">الجسم الساكن يبقى ساكناً والجسم المتحرك يبقى متحركاً بسرعة ثابتة ما لم تؤثر عليه قوة خارجية.</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 bg-cyan-500/10 rounded-xl border border-cyan-500/20">
+           <div class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center font-bold text-lg flex-shrink-0">
+            2
+           </div>
+           <div>
+            <h4 class="font-bold text-cyan-300">قانون التسارع</h4>
+            <p class="text-sm mt-1">التسارع يتناسب طردياً مع القوة وعكسياً مع الكتلة.</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 bg-indigo-500/10 rounded-xl border border-indigo-500/20">
+           <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center font-bold text-lg flex-shrink-0">
+            3
+           </div>
+           <div>
+            <h4 class="font-bold text-indigo-300">قانون الفعل ورد الفعل</h4>
+            <p class="text-sm mt-1">لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه.</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Newton's Second Law Illustration -->
+        <div class="bg-gradient-to-br from-blue-900/50 to-cyan-900/50 rounded-2xl p-6 border border-blue-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-blue-300">قانون نيوتن الثاني</h3>
+         <div class="flex items-center justify-center gap-4 text-2xl font-bold">
+          <div class="bg-blue-500/30 px-6 py-4 rounded-xl border border-blue-400">
+           F
+          </div><span class="text-blue-400">=</span>
+          <div class="bg-cyan-500/30 px-6 py-4 rounded-xl border border-cyan-400">
+           m
+          </div><span class="text-cyan-400">×</span>
+          <div class="bg-indigo-500/30 px-6 py-4 rounded-xl border border-indigo-400">
+           a
+          </div>
+         </div>
+         <div class="flex justify-center gap-8 mt-4 text-sm text-gray-400"><span>القوة = F</span> <span>الكتلة = m</span> <span>التسارع = a</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 2: Energy and Work -->
+    <section class="content-section" data-index="2">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-3xl float-animation">
+         ⚡
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الطاقة والشغل</h2>
+         <p class="text-gray-400">Energy and Work</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-yellow-400 mb-4">أنواع الطاقة</h3>
+         <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 bg-yellow-500/10 rounded-xl border border-yellow-500/20">
+           <div class="text-3xl mb-2">
+            🏃
+           </div>
+           <div class="font-bold text-yellow-300">
+            طاقة حركية
+           </div>
+           <p class="text-xs mt-1 text-gray-400">طاقة الجسم المتحرك</p>
+          </div>
+          <div class="text-center p-4 bg-orange-500/10 rounded-xl border border-orange-500/20">
+           <div class="text-3xl mb-2">
+            ⬆️
+           </div>
+           <div class="font-bold text-orange-300">
+            طاقة كامنة
+           </div>
+           <p class="text-xs mt-1 text-gray-400">طاقة الوضع</p>
+          </div>
+          <div class="text-center p-4 bg-red-500/10 rounded-xl border border-red-500/20">
+           <div class="text-3xl mb-2">
+            🔥
+           </div>
+           <div class="font-bold text-red-300">
+            طاقة حرارية
+           </div>
+           <p class="text-xs mt-1 text-gray-400">طاقة الجزيئات</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-orange-400 mb-3">مفهوم الشغل</h3>
+         <p>الشغل هو انتقال الطاقة عندما تؤثر قوة على جسم وتسبب إزاحته. يُقاس بوحدة الجول (J).</p>
+         <div class="mt-4 p-4 bg-orange-500/10 rounded-xl text-center"><span class="text-2xl font-bold text-orange-400">W = F × d</span>
+          <p class="text-sm text-gray-400 mt-2">الشغل = القوة × الإزاحة</p>
+         </div>
+        </div><!-- Energy Conservation Diagram -->
+        <div class="bg-gradient-to-br from-yellow-900/50 to-orange-900/50 rounded-2xl p-6 border border-yellow-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-yellow-300">قانون حفظ الطاقة</h3>
+         <div class="flex items-center justify-center gap-4">
+          <div class="text-center">
+           <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center text-3xl mx-auto mb-2">
+            ⬆️
+           </div>
+           <div class="text-sm">
+            طاقة وضع
+           </div>
+          </div>
+          <div class="flex flex-col items-center">
+           <svg class="w-16 h-8" viewbox="0 0 64 32"><path d="M0 16 L50 16 M40 6 L50 16 L40 26" stroke="#fbbf24" stroke-width="3" fill="none" />
+           </svg>
+           <svg class="w-16 h-8 rotate-180" viewbox="0 0 64 32"><path d="M0 16 L50 16 M40 6 L50 16 L40 26" stroke="#f97316" stroke-width="3" fill="none" />
+           </svg>
+          </div>
+          <div class="text-center">
+           <div class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-3xl mx-auto mb-2">
+            🏃
+           </div>
+           <div class="text-sm">
+            طاقة حركة
+           </div>
+          </div>
+         </div>
+         <p class="text-center text-sm text-gray-400 mt-4">الطاقة لا تفنى ولا تُستحدث، بل تتحول من شكل إلى آخر</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 3: Heat and Temperature -->
+    <section class="content-section" data-index="3">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center text-3xl float-animation">
+         🔥
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الحرارة ودرجة الحرارة</h2>
+         <p class="text-gray-400">Heat and Temperature</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-red-400 mb-4">الفرق بين الحرارة ودرجة الحرارة</h3>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 bg-red-500/10 rounded-xl border border-red-500/20">
+           <h4 class="font-bold text-red-300 mb-2">الحرارة 🔥</h4>
+           <p class="text-sm">شكل من أشكال الطاقة، تُقاس بالجول</p>
+          </div>
+          <div class="p-4 bg-orange-500/10 rounded-xl border border-orange-500/20">
+           <h4 class="font-bold text-orange-300 mb-2">درجة الحرارة 🌡️</h4>
+           <p class="text-sm">مقياس لمتوسط طاقة الجزيئات، تُقاس بالدرجات</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-orange-400 mb-4">طرق انتقال الحرارة</h3>
+         <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 bg-red-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            🔗
+           </div>
+           <div class="font-bold text-red-300">
+            التوصيل
+           </div>
+           <p class="text-xs mt-1 text-gray-400">عبر المواد الصلبة</p>
+          </div>
+          <div class="text-center p-4 bg-orange-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            🌀
+           </div>
+           <div class="font-bold text-orange-300">
+            الحمل
+           </div>
+           <p class="text-xs mt-1 text-gray-400">عبر السوائل والغازات</p>
+          </div>
+          <div class="text-center p-4 bg-yellow-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            ☀️
+           </div>
+           <div class="font-bold text-yellow-300">
+            الإشعاع
+           </div>
+           <p class="text-xs mt-1 text-gray-400">عبر الموجات الكهرومغناطيسية</p>
+          </div>
+         </div>
+        </div><!-- Heat Transfer Diagram -->
+        <div class="bg-gradient-to-br from-red-900/50 to-orange-900/50 rounded-2xl p-6 border border-red-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-red-300">انتقال الحرارة بين جسمين</h3>
+         <div class="flex items-center justify-center gap-8">
+          <div class="text-center">
+           <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-xl">
+            ساخن<br>
+            100°C
+           </div>
+          </div>
+          <div class="flex flex-col items-center">
+           <svg class="w-20 h-8" viewbox="0 0 80 32"><defs>
+             <lineargradient id="heatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#ef4444" />
+              <stop offset="100%" style="stop-color:#3b82f6" />
+             </lineargradient>
+            </defs> <path d="M0 16 L65 16 M55 6 L65 16 L55 26" stroke="url(#heatGrad)" stroke-width="4" fill="none" />
+           </svg><span class="text-xs text-gray-400 mt-1">انتقال الحرارة</span>
+          </div>
+          <div class="text-center">
+           <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-xl">
+            بارد<br>
+            20°C
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 4: Waves and Sound -->
+    <section class="content-section" data-index="4">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl float-animation">
+         🌊
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الموجات والصوت</h2>
+         <p class="text-gray-400">Waves and Sound</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-cyan-400 mb-4">أنواع الموجات</h3>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 bg-cyan-500/10 rounded-xl border border-cyan-500/20">
+           <h4 class="font-bold text-cyan-300 mb-2">موجات ميكانيكية</h4>
+           <p class="text-sm">تحتاج وسطاً للانتشار (مثل الصوت)</p>
+          </div>
+          <div class="p-4 bg-blue-500/10 rounded-xl border border-blue-500/20">
+           <h4 class="font-bold text-blue-300 mb-2">موجات كهرومغناطيسية</h4>
+           <p class="text-sm">لا تحتاج وسطاً (مثل الضوء)</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-blue-400 mb-4">خصائص الموجات</h3>
+         <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 bg-cyan-500/10 rounded-xl">
+           <div class="text-2xl font-bold text-cyan-400 mb-1">
+            λ
+           </div>
+           <div class="font-medium">
+            الطول الموجي
+           </div>
+          </div>
+          <div class="text-center p-4 bg-blue-500/10 rounded-xl">
+           <div class="text-2xl font-bold text-blue-400 mb-1">
+            f
+           </div>
+           <div class="font-medium">
+            التردد
+           </div>
+          </div>
+          <div class="text-center p-4 bg-indigo-500/10 rounded-xl">
+           <div class="text-2xl font-bold text-indigo-400 mb-1">
+            A
+           </div>
+           <div class="font-medium">
+            السعة
+           </div>
+          </div>
+         </div>
+        </div><!-- Wave Diagram -->
+        <div class="bg-gradient-to-br from-cyan-900/50 to-blue-900/50 rounded-2xl p-6 border border-cyan-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-cyan-300">رسم بياني للموجة الصوتية</h3>
+         <div class="relative h-32">
+          <svg class="w-full h-full" viewbox="0 0 400 100" preserveaspectratio="none"><defs>
+            <lineargradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+             <stop offset="0%" style="stop-color:#06b6d4" />
+             <stop offset="50%" style="stop-color:#3b82f6" />
+             <stop offset="100%" style="stop-color:#06b6d4" />
+            </lineargradient>
+           </defs> <!-- Grid lines --> <line x1="0" y1="50" x2="400" y2="50" stroke="rgba(255,255,255,0.2)" stroke-dasharray="5,5" /> <!-- Wave --> <path d="M0,50 Q50,10 100,50 T200,50 T300,50 T400,50" stroke="url(#waveGrad)" stroke-width="3" fill="none" /> <!-- Amplitude arrow --> <line x1="50" y1="50" x2="50" y2="15" stroke="#22d3ee" stroke-width="2" /> <polygon points="50,10 45,20 55,20" fill="#22d3ee" /> <text x="60" y="30" fill="#22d3ee" font-size="12">
+            السعة
+           </text> <!-- Wavelength arrow --> <line x1="100" y1="80" x2="200" y2="80" stroke="#60a5fa" stroke-width="2" /> <polygon points="100,80 110,75 110,85" fill="#60a5fa" /> <polygon points="200,80 190,75 190,85" fill="#60a5fa" /> <text x="130" y="95" fill="#60a5fa" font-size="12">
+            الطول الموجي λ
+           </text>
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 5: Light and Optics -->
+    <section class="content-section" data-index="5">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-3xl float-animation">
+         💡
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الضوء والبصريات</h2>
+         <p class="text-gray-400">Light and Optics</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-amber-400 mb-4">طبيعة الضوء المزدوجة</h3>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 bg-amber-500/10 rounded-xl border border-amber-500/20 text-center">
+           <div class="text-4xl mb-2">
+            🌊
+           </div>
+           <h4 class="font-bold text-amber-300">موجة</h4>
+           <p class="text-sm mt-1">يتصرف كموجة كهرومغناطيسية</p>
+          </div>
+          <div class="p-4 bg-yellow-500/10 rounded-xl border border-yellow-500/20 text-center">
+           <div class="text-4xl mb-2">
+            ⚛️
+           </div>
+           <h4 class="font-bold text-yellow-300">جسيم</h4>
+           <p class="text-sm mt-1">يتصرف كجسيمات (فوتونات)</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-yellow-400 mb-4">الظواهر الضوئية</h3>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 bg-amber-500/10 rounded-xl">
+           <h4 class="font-bold text-amber-300 mb-2">الانعكاس 🪞</h4>
+           <p class="text-sm">ارتداد الضوء عن السطح</p>
+          </div>
+          <div class="p-4 bg-yellow-500/10 rounded-xl">
+           <h4 class="font-bold text-yellow-300 mb-2">الانكسار 🔍</h4>
+           <p class="text-sm">انحراف الضوء عند انتقاله بين وسطين</p>
+          </div>
+         </div>
+        </div><!-- Lens Refraction Diagram -->
+        <div class="bg-gradient-to-br from-amber-900/50 to-yellow-900/50 rounded-2xl p-6 border border-amber-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-amber-300">انكسار الضوء في عدسة محدبة</h3>
+         <div class="relative h-40">
+          <svg class="w-full h-full" viewbox="0 0 400 150" preserveaspectratio="xMidYMid meet"><!-- Lens shape --> <ellipse cx="200" cy="75" rx="20" ry="60" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2" /> <!-- Incoming light rays --> <line x1="50" y1="45" x2="185" y2="45" stroke="#fcd34d" stroke-width="2" /> <line x1="50" y1="75" x2="180" y2="75" stroke="#fcd34d" stroke-width="2" /> <line x1="50" y1="105" x2="185" y2="105" stroke="#fcd34d" stroke-width="2" /> <!-- Refracted rays --> <line x1="215" y1="45" x2="320" y2="75" stroke="#f59e0b" stroke-width="2" /> <line x1="220" y1="75" x2="320" y2="75" stroke="#f59e0b" stroke-width="2" /> <line x1="215" y1="105" x2="320" y2="75" stroke="#f59e0b" stroke-width="2" /> <!-- Focal point --> <circle cx="320" cy="75" r="6" fill="#ef4444" /> <text x="330" y="80" fill="#ef4444" font-size="12">
+            البؤرة
+           </text> <!-- Labels --> <text x="30" y="75" fill="#fcd34d" font-size="11">
+            أشعة ضوئية
+           </text> <text x="190" y="145" fill="#fbbf24" font-size="11">
+            عدسة محدبة
+           </text>
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 6: Electricity and Magnetism -->
+    <section class="content-section" data-index="6">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-3xl float-animation">
+         🔌
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الكهرباء والمغناطيسية</h2>
+         <p class="text-gray-400">Electricity and Magnetism</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-emerald-400 mb-4">المفاهيم الأساسية</h3>
+         <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 bg-emerald-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            ⚡
+           </div>
+           <div class="font-bold text-emerald-300">
+            الشحنة الكهربائية
+           </div>
+           <p class="text-xs mt-1 text-gray-400">خاصية أساسية للمادة</p>
+          </div>
+          <div class="text-center p-4 bg-teal-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            🔋
+           </div>
+           <div class="font-bold text-teal-300">
+            التيار الكهربائي
+           </div>
+           <p class="text-xs mt-1 text-gray-400">تدفق الشحنات</p>
+          </div>
+          <div class="text-center p-4 bg-cyan-500/10 rounded-xl">
+           <div class="text-3xl mb-2">
+            Ω
+           </div>
+           <div class="font-bold text-cyan-300">
+            المقاومة الكهربائية
+           </div>
+           <p class="text-xs mt-1 text-gray-400">إعاقة التيار</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-teal-400 mb-3">قانون كولوم</h3>
+         <div class="text-center p-4 bg-emerald-500/10 rounded-xl"><span class="text-2xl font-bold text-emerald-400">F = k × (q₁ × q₂) / r²</span>
+          <p class="text-sm text-gray-400 mt-2">القوة بين شحنتين تتناسب طردياً مع حاصل ضرب الشحنتين وعكسياً مع مربع المسافة</p>
+         </div>
+        </div><!-- Electric Circuit Diagram -->
+        <div class="bg-gradient-to-br from-emerald-900/50 to-teal-900/50 rounded-2xl p-6 border border-emerald-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-emerald-300">دائرة كهربائية بسيطة</h3>
+         <div class="relative h-40">
+          <svg class="w-full h-full" viewbox="0 0 400 150" preserveaspectratio="xMidYMid meet"><!-- Circuit path --> <rect x="80" y="30" width="240" height="90" fill="none" stroke="#10b981" stroke-width="3" rx="10" /> <!-- Battery --> <line x1="80" y1="60" x2="80" y2="90" stroke="#10b981" stroke-width="6" /> <line x1="65" y1="70" x2="65" y2="80" stroke="#10b981" stroke-width="3" /> <text x="35" y="80" fill="#10b981" font-size="10">
+            بطارية
+           </text> <!-- Resistor (zigzag) --> <path d="M180,30 L190,20 L200,40 L210,20 L220,40 L230,20 L240,30" stroke="#f59e0b" stroke-width="2" fill="none" /> <text x="190" y="15" fill="#f59e0b" font-size="10">
+            مقاومة
+           </text> <!-- Light bulb --> <circle cx="320" cy="75" r="15" fill="none" stroke="#fbbf24" stroke-width="2" /> <path d="M312,70 Q320,60 328,70" stroke="#fbbf24" stroke-width="2" fill="none" /> <text x="340" y="80" fill="#fbbf24" font-size="10">
+            مصباح
+           </text> <!-- Current direction arrows --> <polygon points="150,30 160,25 160,35" fill="#22d3ee" /> <polygon points="320,130 315,120 325,120" fill="#22d3ee" /> <text x="130" y="50" fill="#22d3ee" font-size="10">
+            اتجاه التيار
+           </text>
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 7: Modern Physics -->
+    <section class="content-section" data-index="7">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-3xl float-animation">
+         🔬
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">الفيزياء الحديثة</h2>
+         <p class="text-gray-400">Modern Physics: Relativity &amp; Quantum</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-pink-400 mb-4">نظرية النسبية الخاصة</h3>
+         <div class="space-y-4">
+          <p>وضعها أينشتاين عام 1905، وتتضمن نتائج ثورية:</p>
+          <div class="grid grid-cols-2 gap-4">
+           <div class="p-4 bg-pink-500/10 rounded-xl border border-pink-500/20">
+            <h4 class="font-bold text-pink-300 mb-2">تمدد الزمن ⏱️</h4>
+            <p class="text-sm">الزمن يبطئ عند السرعات العالية</p>
+           </div>
+           <div class="p-4 bg-purple-500/10 rounded-xl border border-purple-500/20">
+            <h4 class="font-bold text-purple-300 mb-2">تقلص الطول 📏</h4>
+            <p class="text-sm">الأجسام تتقلص في اتجاه الحركة</p>
+           </div>
+          </div>
+          <div class="text-center p-4 bg-pink-500/10 rounded-xl mt-4"><span class="text-3xl font-bold text-pink-400">E = mc²</span>
+           <p class="text-sm text-gray-400 mt-2">تكافؤ الكتلة والطاقة</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-purple-400 mb-4">ميكانيكا الكم</h3>
+         <p class="mb-4">تفسر سلوك الجسيمات على المستوى الذري وما دونه:</p>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 bg-violet-500/10 rounded-xl">
+           <h4 class="font-bold text-violet-300 mb-2">مبدأ عدم اليقين</h4>
+           <p class="text-sm">لا يمكن تحديد موضع وسرعة الجسيم بدقة في آن واحد</p>
+          </div>
+          <div class="p-4 bg-fuchsia-500/10 rounded-xl">
+           <h4 class="font-bold text-fuchsia-300 mb-2">التراكب الكمومي</h4>
+           <p class="text-sm">الجسيم يمكن أن يكون في عدة حالات في وقت واحد</p>
+          </div>
+         </div>
+        </div><!-- Spacetime Curvature Visualization -->
+        <div class="bg-gradient-to-br from-pink-900/50 to-purple-900/50 rounded-2xl p-6 border border-pink-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-pink-300">انحناء الزمكان</h3>
+         <div class="relative h-32 flex items-center justify-center">
+          <svg class="w-64 h-32" viewbox="0 0 200 100"><!-- Grid lines (curved) --> <path d="M20,20 Q100,20 180,20" stroke="rgba(236,72,153,0.3)" stroke-width="1" fill="none" /> <path d="M20,35 Q100,40 180,35" stroke="rgba(236,72,153,0.3)" stroke-width="1" fill="none" /> <path d="M20,50 Q100,70 180,50" stroke="rgba(236,72,153,0.4)" stroke-width="1" fill="none" /> <path d="M20,65 Q100,85 180,65" stroke="rgba(236,72,153,0.3)" stroke-width="1" fill="none" /> <path d="M20,80 Q100,90 180,80" stroke="rgba(236,72,153,0.3)" stroke-width="1" fill="none" /> <!-- Vertical grid lines --> <path d="M40,15 Q40,50 45,85" stroke="rgba(168,85,247,0.3)" stroke-width="1" fill="none" /> <path d="M70,15 Q75,50 80,85" stroke="rgba(168,85,247,0.3)" stroke-width="1" fill="none" /> <path d="M100,15 Q100,60 100,85" stroke="rgba(168,85,247,0.4)" stroke-width="1" fill="none" /> <path d="M130,15 Q125,50 120,85" stroke="rgba(168,85,247,0.3)" stroke-width="1" fill="none" /> <path d="M160,15 Q160,50 155,85" stroke="rgba(168,85,247,0.3)" stroke-width="1" fill="none" /> <!-- Mass (causing curvature) --> <circle cx="100" cy="55" r="12" fill="url(#massGrad)" /> <defs>
+            <radialgradient id="massGrad">
+             <stop offset="0%" style="stop-color:#fbbf24" />
+             <stop offset="100%" style="stop-color:#f59e0b" />
+            </radialgradient>
+           </defs>
+          </svg>
+         </div>
+         <p class="text-center text-sm text-gray-400 mt-2">الكتلة تسبب انحناء نسيج الزمكان</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 8: Applications -->
+    <section class="content-section" data-index="8">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center text-3xl float-animation">
+         🏭
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">تطبيقات الفيزياء في الحياة اليومية</h2>
+         <p class="text-gray-400">Physics Applications</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="grid grid-cols-2 gap-6">
+         <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+          <div class="text-4xl mb-4">
+           🏥
+          </div>
+          <h3 class="text-xl font-bold text-teal-400 mb-3">في الطب</h3>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="text-teal-400">•</span> أجهزة الرنين المغناطيسي MRI</li>
+           <li class="flex items-center gap-2"><span class="text-teal-400">•</span> الأشعة السينية X-Ray</li>
+           <li class="flex items-center gap-2"><span class="text-teal-400">•</span> العلاج بالليزر</li>
+           <li class="flex items-center gap-2"><span class="text-teal-400">•</span> الموجات فوق الصوتية</li>
+          </ul>
+         </div>
+         <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+          <div class="text-4xl mb-4">
+           📱
+          </div>
+          <h3 class="text-xl font-bold text-green-400 mb-3">في التكنولوجيا</h3>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="text-green-400">•</span> الهواتف الذكية</li>
+           <li class="flex items-center gap-2"><span class="text-green-400">•</span> شاشات LED و OLED</li>
+           <li class="flex items-center gap-2"><span class="text-green-400">•</span> أقمار GPS الصناعية</li>
+           <li class="flex items-center gap-2"><span class="text-green-400">•</span> الإنترنت اللاسلكي</li>
+          </ul>
+         </div>
+         <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+          <div class="text-4xl mb-4">
+           ⚡
+          </div>
+          <h3 class="text-xl font-bold text-yellow-400 mb-3">في الطاقة</h3>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="text-yellow-400">•</span> الألواح الشمسية</li>
+           <li class="flex items-center gap-2"><span class="text-yellow-400">•</span> توربينات الرياح</li>
+           <li class="flex items-center gap-2"><span class="text-yellow-400">•</span> المحطات النووية</li>
+           <li class="flex items-center gap-2"><span class="text-yellow-400">•</span> البطاريات الحديثة</li>
+          </ul>
+         </div>
+         <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+          <div class="text-4xl mb-4">
+           🚀
+          </div>
+          <h3 class="text-xl font-bold text-blue-400 mb-3">في الفضاء</h3>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="text-blue-400">•</span> إطلاق الصواريخ</li>
+           <li class="flex items-center gap-2"><span class="text-blue-400">•</span> الأقمار الصناعية</li>
+           <li class="flex items-center gap-2"><span class="text-blue-400">•</span> التلسكوبات الفضائية</li>
+           <li class="flex items-center gap-2"><span class="text-blue-400">•</span> استكشاف الكواكب</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 9: Conclusion -->
+    <section class="content-section" data-index="9">
+     <div class="max-w-4xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 glow mb-8">
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-3xl float-animation">
+         📚
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold">خاتمة ومراجع</h2>
+         <p class="text-gray-400">Conclusion and References</p>
+        </div>
+       </div>
+       <div class="space-y-6 text-gray-300 leading-relaxed">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-violet-400 mb-4">ملخص</h3>
+         <p class="leading-relaxed">الفيزياء هي العلم الأساسي الذي يُمكّننا من فهم الكون من أصغر جسيماته إلى أكبر مجراته. من قوانين نيوتن البسيطة إلى نظريات أينشتاين المعقدة، تطورت الفيزياء لتصبح الركيزة الأساسية لجميع العلوم الحديثة والتكنولوجيا التي نعتمد عليها يومياً.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+         <h3 class="text-xl font-bold text-indigo-400 mb-4">المراجع والمصادر</h3>
+         <ul class="space-y-3">
+          <li class="flex items-start gap-3 p-3 bg-violet-500/10 rounded-xl"><span class="text-violet-400 font-bold">1.</span> <span>أساسيات الفيزياء - فريدريك بوش وديفيد جيرد</span></li>
+          <li class="flex items-start gap-3 p-3 bg-indigo-500/10 rounded-xl"><span class="text-indigo-400 font-bold">2.</span> <span>الفيزياء العامة - سيرواي</span></li>
+          <li class="flex items-start gap-3 p-3 bg-purple-500/10 rounded-xl"><span class="text-purple-400 font-bold">3.</span> <span>مبادئ الفيزياء الحديثة - آرثر بيزر</span></li>
+          <li class="flex items-start gap-3 p-3 bg-pink-500/10 rounded-xl"><span class="text-pink-400 font-bold">4.</span> <span>الكون الأنيق - برايان غرين</span></li>
+         </ul>
+        </div><!-- Scientists Gallery -->
+        <div class="bg-gradient-to-br from-violet-900/50 to-indigo-900/50 rounded-2xl p-6 border border-violet-500/30">
+         <h3 class="text-center text-lg font-bold mb-6 text-violet-300">عظماء الفيزياء</h3>
+         <div class="grid grid-cols-4 gap-4">
+          <div class="text-center">
+           <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-2xl mb-2">
+            🍎
+           </div>
+           <div class="text-sm font-medium">
+            نيوتن
+           </div>
+           <div class="text-xs text-gray-400">
+            1643-1727
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 flex items-center justify-center text-2xl mb-2">
+            💡
+           </div>
+           <div class="text-sm font-medium">
+            أينشتاين
+           </div>
+           <div class="text-xs text-gray-400">
+            1879-1955
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-2xl mb-2">
+            ⚛️
+           </div>
+           <div class="text-sm font-medium">
+            بور
+           </div>
+           <div class="text-xs text-gray-400">
+            1885-1962
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-2xl mb-2">
+            ☢️
+           </div>
+           <div class="text-sm font-medium">
+            كوري
+           </div>
+           <div class="text-xs text-gray-400">
+            1867-1934
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'بحث في مادة الفيزياء',
+      subtitle: 'المفاهيم الأساسية والتطبيقات',
+      primary_color: '#6366f1',
+      secondary_color: '#a855f7',
+      background_color: '#0f0c29',
+      text_color: '#e5e7eb',
+      accent_color: '#22d3ee'
+    };
+
+    let config = { ...defaultConfig };
+    let currentSection = 0;
+
+    async function onConfigChange(newConfig) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      
+      if (mainTitle) {
+        mainTitle.textContent = newConfig.main_title || defaultConfig.main_title;
+      }
+      if (subtitle) {
+        subtitle.textContent = newConfig.subtitle || defaultConfig.subtitle;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    function showSection(index) {
+      const sections = document.querySelectorAll('.content-section');
+      const navItems = document.querySelectorAll('.nav-item');
+      
+      sections.forEach((section, i) => {
+        if (i === index) {
+          section.classList.add('visible');
+        } else {
+          section.classList.remove('visible');
+        }
+      });
+      
+      navItems.forEach((item, i) => {
+        if (i === index) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+      
+      currentSection = index;
+      
+      // Scroll main content to top
+      const mainContent = document.getElementById('main-content');
+      if (mainContent) {
+        mainContent.scrollTop = 0;
+      }
+    }
+
+    // Initialize navigation
+    document.querySelectorAll('.nav-item').forEach((item, index) => {
+      item.addEventListener('click', () => {
+        showSection(index);
+      });
+    });
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Show first section
+    showSection(0);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc4def025e22cff',t:'MTc3MDgyMzY1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
